@@ -558,6 +558,12 @@
     margin-bottom: 10px;
   }
   .modal-challenge strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 13px; }
+  .modal-challenge.gold { border-left-color: #f0b429; }
+  .modal-timeline { border-left: 2px solid #f0b429; padding-left: 14px; margin: 6px 0 16px; display: flex; flex-direction: column; gap: 10px; }
+  .modal-timeline-step { position: relative; }
+  .modal-timeline-step::before { content: ''; position: absolute; left: -18.5px; top: 4px; width: 7px; height: 7px; border-radius: 50%; background: #f0b429; }
+  .modal-timeline-date { font-size: 11px; font-weight: 700; color: #f0b429; letter-spacing: 0.05em; font-family: 'Space Mono', monospace; }
+  .modal-timeline-desc { font-size: 13px; color: #d0d0d0; line-height: 1.6; margin-top: 2px; }
   .modal-link-row { display: flex; gap: 10px; margin-top: 1.5rem; }
   .modal-btn {
     display: inline-flex;
@@ -1207,6 +1213,7 @@
             <span class="project-feature">군집 스폰</span>
             <span class="project-feature">바이옴 맵 생성</span>
             <span class="project-feature">로컬라이제이션</span>
+            <span class="project-feature">텀블벅 펀딩 100%</span>
           </div>
         </div>
         <div class="project-stack">
@@ -1515,6 +1522,19 @@
       ],
       desc: `Unity 6 기반 탑뷰 로그라이트 슈터입니다. 미지의 힘이 응축된 물질 '코어'를 수집해 배틀수트를 강화하고 우주의 위협에 맞서는 아케이드 액션 게임으로, itch.io에 공개했습니다.\n\n이벤트 훅 기반 아티팩트 시스템, 크리티컬 3단계 시스템, ScriptableObject 기반 카드 데이터, 프로시저럴 바이옴 맵, 한국어/영어 로컬라이제이션까지 게임 시스템 전반을 직접 설계·구현했습니다.`,
       features: ['카드 선택 레벨업', '아티팩트 시스템', '스킬 트리', '크리티컬 3단계', '군집 스폰', '바이옴 맵 생성', '로컬라이제이션', 'Object Pooling', 'FSM AI'],
+      funding: '텀블벅 크라우드펀딩을 진행해 목표 금액 50만원을 100% 달성했습니다(후원자 16명). 펀딩 기간 동안 프로젝트 소개 페이지와 정기 업데이트로 후원자들과 꾸준히 소통하며 신뢰를 쌓았습니다.\n\n펀딩 성공 이후 예기치 못한 가정 내 사정으로 프로젝트를 계획대로 이어가기 어려운 상황이 생겼고, 후원자와의 신뢰를 지키는 것을 최우선으로 판단해 프로젝트 진행을 중단하기로 결정했습니다. 모든 후원자에게 개별 안내를 드렸고, 수수료를 포함한 후원금 전액을 자비로 환불 처리했습니다.',
+      fundingTimeline: [
+        { date: '2026.05.02', desc: '텀블벅 펀딩 오픈' },
+        { date: '2026.06.28', desc: '목표 금액 50만원 100% 달성으로 펀딩 마감 (후원자 16명)' },
+        { date: '2026.09.14', desc: '가정 내 사정으로 프로젝트 진행 중단 결정, 후원자 전원에게 환불 공지' },
+        { date: '2026.09.19', desc: '수수료 포함 후원금 전액 환불 완료' },
+      ],
+      fundingChallenges: [
+        { title: '1인 개발자로 게임 공개 & 반응 살피기', desc: '기획·개발부터 텀블벅 페이지 제작까지 전 과정을 혼자 진행했습니다. 오픈 이후 조회수·후원 추이를 직접 모니터링하며 소개 페이지 문구와 리워드 구성을 조정해 전환율을 끌어올렸습니다.' },
+        { title: '후원자와의 지속적 소통', desc: '정기 업데이트 게시물과 댓글 답변으로 개발 진행 상황을 투명하게 공유했습니다. 펀딩 기간 동안 쌓은 신뢰는 이후 환불을 결정했을 때도 후원자들의 이해를 얻는 데 중요한 역할을 했습니다.' },
+        { title: '크라우드펀딩을 통한 수익화 검증', desc: '정식 판매 전에 크라우드펀딩으로 실제 지불 의사가 있는 수요를 검증했습니다. 리워드 설계, 가격 책정, 결제 전환까지 1인 개발자가 수익화 전 과정을 직접 기획하고 운영했습니다.' },
+      ],
+      fundingImages: ['Core Catcher/텀블벅1.png', 'Core Catcher/텀블벅2.png', 'Core Catcher/텀블벅3.png', 'Core Catcher/텀블벅4.png'],
       stacks: [
         { label: '언어 & 엔진', tags: [{ text: 'C#', cls: 'engine' }, { text: 'Unity 6', cls: 'engine' }, { text: 'URP', cls: 'engine' }] },
         { label: '에셋 & 데이터', tags: [{ text: 'Addressables', cls: 'infra' }, { text: 'ScriptableObject', cls: 'infra' }, { text: 'Unity Localization', cls: 'infra' }] },
@@ -1547,6 +1567,15 @@
     ).join('');
     const featHTML = p.features.map(f => `<div class="modal-feature-item">${f}</div>`).join('');
     const teamRow = p.team ? `<div class="modal-section"><div class="modal-section-label">팀 구성</div><p class="modal-desc">${p.team}</p></div>` : '';
+    const fundingTimelineHTML = p.fundingTimeline && p.fundingTimeline.length
+      ? `<div class="modal-timeline">${p.fundingTimeline.map(t => `<div class="modal-timeline-step"><div class="modal-timeline-date">${t.date}</div><div class="modal-timeline-desc">${t.desc}</div></div>`).join('')}</div>`
+      : '';
+    const fundingChallengesHTML = p.fundingChallenges && p.fundingChallenges.length
+      ? p.fundingChallenges.map(c => `<div class="modal-challenge gold"><strong>${c.title}</strong>${c.desc}</div>`).join('')
+      : '';
+    const fundingHTML = p.funding
+      ? `<div class="modal-section"><div class="modal-section-label">크라우드펀딩</div><p class="modal-desc">${p.funding.replace(/\n/g, '<br>')}</p>${fundingChallengesHTML ? `<div style="margin-top:12px;">${fundingChallengesHTML}</div>` : ''}${fundingTimelineHTML}${p.fundingImages && p.fundingImages.length ? `<div class="modal-gallery">${p.fundingImages.map(src => `<img src="${src}" alt="" loading="lazy" onclick="openLightbox('${src.replace(/'/g, "\\'")}')"/>`).join('')}</div>` : ''}</div>`
+      : '';
     const galleryHTML = p.images && p.images.length
       ? `<div class="modal-section"><div class="modal-section-label">스크린샷</div><div class="modal-gallery">${p.images.map(src => `<img src="${src}" alt="" loading="lazy" onclick="openLightbox('${src.replace(/'/g, "\\'")}')"/>`).join('')}</div></div>`
       : '';
@@ -1586,6 +1615,7 @@
         ${challengeHTML}
       </div>
 
+      ${fundingHTML}
       ${teamRow}
 
       <div class="modal-link-row">
